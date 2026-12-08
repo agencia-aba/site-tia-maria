@@ -7,3 +7,13 @@
 .nojekyll
 node_modules
 wrangler.jsonc
+.github
+.env
+wrangler.toml
+*.psd
+*.ai
+*.fig
+*.zip
+*.sql
+*.bak
+*.map
