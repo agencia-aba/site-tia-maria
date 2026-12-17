@@ -167,3 +167,54 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) { /* hash inválido como seletor - ignora */ }
   }
 });
+
+// ---------- Popup de horários de fim de ano (24/12 a 03/01/2027) ----------
+// Remove-se sozinho a partir de 04/01/2027: não precisa de ação manual depois disso.
+document.addEventListener('DOMContentLoaded', () => {
+  const FIM_POPUP = new Date('2027-01-04T00:00:00');
+  if (Date.now() >= FIM_POPUP.getTime()) return;
+  try {
+    if (sessionStorage.getItem('tm_holiday_popup_fechado') === '1') return;
+  } catch (err) { /* sessionStorage indisponível - mostra o popup mesmo assim */ }
+
+  const wrap = document.createElement('div');
+  wrap.className = 'modal-backdrop holiday-popup-backdrop';
+  wrap.id = 'holiday-popup-backdrop';
+  wrap.hidden = true;
+  wrap.innerHTML = `
+    <div class="modal holiday-popup">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Fim de ano</span>
+          <h3 class="mt-0">Horários de Funcionamento de Fim de Ano</h3>
+        </div>
+        <button class="modal-close" id="holiday-popup-close" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="holiday-popup-block">
+        <h4>Natal</h4>
+        <div class="holiday-popup-row"><span>24/12</span><span>8h às 13h</span></div>
+        <div class="holiday-popup-row"><span>25/12</span><span class="tag-closed">Fechado</span></div>
+        <div class="holiday-popup-row"><span>26/12</span><span>8h30 às 13h</span></div>
+      </div>
+      <div class="holiday-popup-block">
+        <h4>Ano Novo</h4>
+        <p class="holiday-popup-note">Fechado de <strong>30/12 a 03/01</strong>.</p>
+      </div>
+      <div class="holiday-popup-return">Retorno das atividades: <strong>04/01/2027</strong></div>
+      <a href="https://wa.me/5511947207019?text=Ol%C3%A1%2C%20vi%20os%20hor%C3%A1rios%20de%20fim%20de%20ano%20no%20site%20e%20tenho%20uma%20d%C3%BAvida.%20Meu%20nome%20%C3%A9%20" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+
+  function fecharHolidayPopup() {
+    wrap.hidden = true;
+    try { sessionStorage.setItem('tm_holiday_popup_fechado', '1'); } catch (err) { /* ignora */ }
+  }
+  wrap.addEventListener('click', (e) => { if (e.target === wrap) fecharHolidayPopup(); });
+  wrap.querySelector('#holiday-popup-close').addEventListener('click', fecharHolidayPopup);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !wrap.hidden) fecharHolidayPopup();
+  });
+
+  requestAnimationFrame(() => { wrap.hidden = false; });
+});

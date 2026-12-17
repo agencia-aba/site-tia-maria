@@ -738,3 +738,29 @@ p{ margin: 0 0 var(--space-2); color: var(--ink-soft); }
   .price-update-bar p{ font-size: .8rem; }
   .price-update-bar a{ font-size: .78rem; }
 }
+
+/* =========== Popup de horários de fim de ano =========== */
+.holiday-popup-backdrop{ z-index: 500; }
+.holiday-popup .btn{ margin-top: var(--space-2); width: 100%; justify-content: center; }
+.holiday-popup-block{
+  border-top: 1px solid var(--line); padding-top: var(--space-2); margin-top: var(--space-2);
+}
+.holiday-popup-block h4{
+  font-size: .78rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--terracotta-d); margin-bottom: .5em;
+}
+.holiday-popup-row{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .35em 0; font-weight: 600; color: var(--ink);
+}
+.holiday-popup-row .tag-closed{
+  background: var(--terracotta-l); color: var(--terracotta-d);
+  font-size: .78rem; font-weight: 700; padding: .2em .8em; border-radius: 999px;
+}
+.holiday-popup-note{ margin: 0; }
+.holiday-popup-note strong{ color: var(--terracotta-d); }
+.holiday-popup-return{
+  background: var(--cream-deep); color: var(--ink); font-weight: 700;
+  border-radius: var(--radius-md); padding: .7em 1em; margin-top: var(--space-2);
+  text-align: center; font-size: .9rem;
+}
