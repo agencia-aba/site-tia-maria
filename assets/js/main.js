@@ -183,25 +183,8 @@ document.addEventListener('DOMContentLoaded', () => {
   wrap.hidden = true;
   wrap.innerHTML = `
     <div class="modal holiday-popup">
-      <div class="modal-head">
-        <div>
-          <span class="eyebrow">Fim de ano</span>
-          <h3 class="mt-0">Horários de Funcionamento de Fim de Ano</h3>
-        </div>
-        <button class="modal-close" id="holiday-popup-close" aria-label="Fechar">&times;</button>
-      </div>
-      <div class="holiday-popup-block">
-        <h4>Natal</h4>
-        <div class="holiday-popup-row"><span>24/12</span><span>8h às 13h</span></div>
-        <div class="holiday-popup-row"><span>25/12</span><span class="tag-closed">Fechado</span></div>
-        <div class="holiday-popup-row"><span>26/12</span><span>8h30 às 13h</span></div>
-      </div>
-      <div class="holiday-popup-block">
-        <h4>Ano Novo</h4>
-        <p class="holiday-popup-note">Fechado de <strong>30/12 a 03/01</strong>.</p>
-      </div>
-      <div class="holiday-popup-return">Retorno das atividades: <strong>04/01/2027</strong></div>
-      <a href="https://wa.me/5511947207019?text=Ol%C3%A1%2C%20vi%20os%20hor%C3%A1rios%20de%20fim%20de%20ano%20no%20site%20e%20tenho%20uma%20d%C3%BAvida.%20Meu%20nome%20%C3%A9%20" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <button class="modal-close holiday-popup-close-btn" id="holiday-popup-close" aria-label="Fechar">&times;</button>
+      <img src="/assets/images/fim-de-ano-2026-popup.jpg" alt="Horários de Funcionamento de Fim de Ano da Tia Maria. Natal: 24/12 das 8h às 13h, 25/12 fechado, 26/12 das 8h30 às 13h. Ano Novo: fechado de 30/12 a 03/01. Retorno das atividades em 04/01/2027." class="holiday-popup-img">
     </div>
   `;
   document.body.appendChild(wrap);
